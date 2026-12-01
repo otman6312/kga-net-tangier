@@ -1,0 +1,107 @@
+KGA-NET REPORT - monthly water demand, Tanger
+
+Season: fourier3
+KGA-Net v3 options: seasonal memory
+Event features merged from shock_features_monthly_2008_2025.csv
+Target: water_consumption | population: pop_tanger_commune | temperature: t2m_max | rain: weather_precip
+1 empty months in 'weather_precip' filled with the average of the same calendar month
+Operation Marhaba not in the model (transit via Tanger Med port; not separable from the summer season). Use --marhaba to include it as a sensitivity test.
+Recording lag ON: calendar, events AND weather shifted by one month (consumption registered at the next meter reading)
+Level shifts for 2021, 2022, 2023: unexplained changes in the recorded volumes, estimated separately (not demand effects)
+Months with consumption: 216 (2008-01 -> 2025-12)
+Litres per person per day: median 371, min 182, max 900
+Note: per-capita use is high for a city (usual 100-250 L/day); plausible only if the volume includes industry, port and tourism.
+
+ABNORMAL MONTHS (recording anomalies) replaced by the usual level of the same month (the same cleaned history is given to ALL models): 5
+  2008-06: 0.65 x the usual level
+  2008-12: 1.93 x the usual level
+  2010-06: 2.14 x the usual level
+  2012-03: 1.69 x the usual level
+  2025-04: 0.59 x the usual level
+  Known events (COVID, drought) and level-shift years are never treated as abnormal. Use --no-spike-cleaning to switch this off.
+
+ROLLING EVALUATION (12 months ahead, one test year at a time, averaged)
+                          MAE         RMSE  MAPE_%   MASE  coverage80_%
+model                                                                  
+KGA-Net           1364362.742  1664255.128  10.284  0.783        70.833
+KGA-Net + SARIMA  1494298.807  1827892.397  11.134  0.858           NaN
+SARIMA            1680879.976  2022453.753  12.577  0.965        70.833
+Seasonal naive    2079020.201  2546032.465  18.034  1.198           NaN
+MASE < 1 means better than the seasonal naive error measured on the training data.
+
+Same evaluation on REGULAR months only (abnormal months excluded from the score):
+                          MAE         RMSE  MAPE_%   MASE  coverage80_%
+model                                                                  
+KGA-Net           1327837.190  1633622.500   9.541  0.763        74.621
+KGA-Net + SARIMA  1451751.149  1792390.151  10.284  0.835           NaN
+SARIMA            1633929.463  1983774.076  11.636  0.940        75.000
+Seasonal naive    1931037.644  2276016.106  15.848  1.117           NaN
+
+DIEBOLD-MARIANO TEST (are the error differences significant? absolute errors, 12-month horizon)
+        months                  comparison    DM  p_value                               verdict
+    all months           KGA-Net vs SARIMA -2.07    0.049          KGA-Net significantly better
+    all months   KGA-Net vs Seasonal naive -1.57    0.129             no significant difference
+    all months    SARIMA vs Seasonal naive -0.87    0.391             no significant difference
+    all months  KGA-Net + SARIMA vs SARIMA -2.80    0.010 KGA-Net + SARIMA significantly better
+    all months KGA-Net + SARIMA vs KGA-Net  1.35    0.189             no significant difference
+regular months           KGA-Net vs SARIMA -1.77    0.090         KGA-Net better, weak evidence
+regular months   KGA-Net vs Seasonal naive -1.22    0.235             no significant difference
+regular months    SARIMA vs Seasonal naive -0.65    0.521             no significant difference
+regular months  KGA-Net + SARIMA vs SARIMA -2.39    0.026 KGA-Net + SARIMA significantly better
+regular months KGA-Net + SARIMA vs KGA-Net  1.17    0.255             no significant difference
+
+DIAGNOSTICS
+Every forecast starts in January, so horizon h = calendar month (they cannot be separated).
+Bias = mean of (forecast - actual) / actual: negative = the model under-forecasts.
+
+By year:
+ year  KGA-Net MAPE %  KGA-Net bias %  SARIMA MAPE %  SARIMA bias %  KGA-Net + SARIMA MAPE %  KGA-Net + SARIMA bias %  Seasonal naive MAPE %  Seasonal naive bias %
+ 2024           12.28           -9.78          15.22         -13.90                    13.34                   -11.84                  22.32                  -8.08
+ 2025            8.29            0.44           9.94          -1.54                     8.93                    -0.55                  13.75                   5.69
+
+By horizon h (= calendar month):
+ h  KGA-Net MAPE %  KGA-Net bias %  SARIMA MAPE %  SARIMA bias %  KGA-Net + SARIMA MAPE %  KGA-Net + SARIMA bias %  Seasonal naive MAPE %  Seasonal naive bias %
+ 1            9.82           -5.64          15.33         -15.33                    11.44                   -10.48                  17.77                   0.25
+ 2            7.06           -5.27           9.02          -6.29                     8.04                    -5.78                  15.00                  -4.70
+ 3           11.95            1.95          13.06           0.84                    12.51                     1.39                  19.01                   0.57
+ 4           27.91           -3.27          30.72          -0.09                    29.32                    -1.68                  56.01                   5.83
+ 5           12.84          -12.84          18.43         -18.43                    15.64                   -15.64                  18.63                 -12.47
+ 6           10.42          -10.42          11.67         -11.67                    11.04                   -11.04                  16.10                 -16.10
+ 7            6.59           -6.59          13.28         -13.28                     9.93                    -9.93                   6.62                  -6.62
+ 8           11.73          -11.73          11.67         -11.67                    11.70                   -11.70                   9.14                  -8.40
+ 9           13.21          -13.21          16.47         -16.47                    14.84                   -14.84                   5.33                  -5.33
+10            4.97            4.97           5.51           5.51                     5.24                     5.24                  15.20                   8.11
+11            2.61            1.67           5.29          -5.29                     1.98                    -1.81                   8.57                  -0.14
+12            4.29            4.29           0.47          -0.45                     1.92                     1.92                  29.03                  24.66
+
+MAPE gap KGA-Net minus SARIMA: all test months -2.29 points
+  without 2024: -1.65 points
+  without 2025: -2.93 points
+  horizons 1-3: -2.86 | horizons 10-12: +0.20
+
+LEVEL SHIFTS (unexplained changes in the recorded volumes; NOT demand effects):
+  2021: +24.9%, 2022: +55.6%, 2023: +37.8%
+
+LEARNED EFFECTS (final fit on all months) with STABILITY CHECK
+  90% range from leaving out one year at a time; 'same sign' = share of refits that agree.
+  'not separable' = the event happens at the same time every year (or together with another event), so the data cannot tell its effect apart.
+                                                     effect estimate          90% range same sign                      verdict
+    Population elasticity (1% more people -> x% more water)     0.61       0.22 .. 1.01      100%                    uncertain
+           Heat: from median to 90th-percentile temperature  +23.88%  -9.54% .. +57.29%      100%                    uncertain
+                                   Rain, 50 mm in the month   -0.00%   -2.77% .. +2.77%      100% ~0: no evidence of an effect
+Ramadan, full month (average over the months where it fell)   -4.08% -28.49% .. +20.33%       83%                    uncertain
+                                          Eid al-Fitr month   +1.43%  -9.93% .. +12.79%       94%                    uncertain
+    Eid al-Adha month (with sacrifice)  [can only increase]   +3.25%  -4.35% .. +10.85%      100%                    uncertain
+     Marhaba, full month, normal years  [can only increase]                                             removed from the model
+        Marhaba 2021, no Spanish ports  [can only increase]                                             removed from the model
+                       COVID-19 strict lockdown, full month   +1.15% -22.34% .. +24.64%       56%                     unstable
+Drought restrictions, Mon-Wed closures  [can only decrease]   -0.01% -16.67% .. +16.65%      100% ~0: no evidence of an effect
+       Memory (share of last month's surprise carried over)     0.31       0.04 .. 0.58      100%                    uncertain
+Seasonal memory (share of last year's surprise, same month)     0.18      -0.24 .. 0.59      100%                    uncertain
+
+Heat hinges (threshold, extra % per degree above it): 18.43 -> +3.17%/deg; 24.26 -> +0.0%/deg; 27.38 -> +0.03%/deg
+Seasonal memory: 0.18 of last year's surprise (same month) carried over
+Ramadan effect for a full Ramadan month, by calendar month (%), only months where Ramadan fell in the data: 4:-3.0, 5:-6.2, 6:-7.7, 7:-7.4, 8:-5.1, 9:-1.6, 10:+2.5
+Season profile (% vs average month): 1:-9.9, 2:-9.7, 3:-13.8, 4:-9.6, 5:+4.2, 6:+16.9, 7:+23.0, 8:+25.4, 9:+18.5, 10:-0.2, 11:-15.3, 12:-16.3
+
+Read only the effects marked 'reliable' as findings. Effects of rare events (COVID, drought) rest on few months. Season and heat share information because temperature follows the season.

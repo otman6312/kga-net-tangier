@@ -1,0 +1,156 @@
+[
+ {
+  "analysis": "main",
+  "test_year": 2016,
+  "model": "xgboost",
+  "max_depth": 2,
+  "learning_rate": 0.03,
+  "min_child_weight": 3
+ },
+ {
+  "analysis": "main",
+  "test_year": 2016,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ {
+  "analysis": "main",
+  "test_year": 2016,
+  "model": "gam",
+  "ridge_alpha": 1.0
+ },
+ {
+  "analysis": "main",
+  "test_year": 2017,
+  "model": "xgboost",
+  "max_depth": 3,
+  "learning_rate": 0.1,
+  "min_child_weight": 3
+ },
+ {
+  "analysis": "main",
+  "test_year": 2017,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ {
+  "analysis": "main",
+  "test_year": 2017,
+  "model": "gam",
+  "ridge_alpha": 1.0
+ },
+ {
+  "analysis": "main",
+  "test_year": 2018,
+  "model": "xgboost",
+  "max_depth": 3,
+  "learning_rate": 0.1,
+  "min_child_weight": 1
+ },
+ {
+  "analysis": "main",
+  "test_year": 2018,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.1,
+  "min_child_samples": 5
+ },
+ {
+  "analysis": "main",
+  "test_year": 2018,
+  "model": "gam",
+  "ridge_alpha": 1.0
+ },
+ {
+  "analysis": "main",
+  "test_year": 2019,
+  "model": "xgboost",
+  "max_depth": 2,
+  "learning_rate": 0.03,
+  "min_child_weight": 3
+ },
+ {
+  "analysis": "main",
+  "test_year": 2019,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ {
+  "analysis": "main",
+  "test_year": 2019,
+  "model": "gam",
+  "ridge_alpha": 0.01
+ },
+ {
+  "analysis": "main",
+  "test_year": 2020,
+  "model": "xgboost",
+  "max_depth": 2,
+  "learning_rate": 0.03,
+  "min_child_weight": 1
+ },
+ {
+  "analysis": "main",
+  "test_year": 2020,
+  "model": "lightgbm",
+  "num_leaves": 8,
+  "learning_rate": 0.1,
+  "min_child_samples": 5
+ },
+ {
+  "analysis": "main",
+  "test_year": 2020,
+  "model": "gam",
+  "ridge_alpha": 0.01
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2024,
+  "model": "xgboost",
+  "max_depth": 2,
+  "learning_rate": 0.03,
+  "min_child_weight": 3
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2024,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2024,
+  "model": "gam",
+  "ridge_alpha": 1.0
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2025,
+  "model": "xgboost",
+  "max_depth": 2,
+  "learning_rate": 0.1,
+  "min_child_weight": 1
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2025,
+  "model": "lightgbm",
+  "num_leaves": 4,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ {
+  "analysis": "extended",
+  "test_year": 2025,
+  "model": "gam",
+  "ridge_alpha": 0.1
+ }
+]

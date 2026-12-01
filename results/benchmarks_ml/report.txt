@@ -1,0 +1,82 @@
+MACHINE-LEARNING BENCHMARKS (XGBoost, LightGBM, GAM) - same protocol as KGA-Net
+Recording lag 1, climatology weather in the test year, abnormal months cleaned in training,
+scores against the recorded volumes. Trees forecast the change from the same month of the last
+normal year; the GAM forecasts the level. Settings tuned on the last normal training year.
+
+======================================================================
+MAIN ANALYSIS, 2016-2020
+======================================================================
+ROLLING EVALUATION, all months (average over test years)
+                  MAE         RMSE  MAPE_%   MASE
+model                                            
+GAM       1062071.938  1317874.663   9.673  0.804
+XGBoost   1140817.920  1484718.019  10.566  0.861
+LightGBM  1171847.780  1511162.804  10.705  0.886
+
+Regular months only (abnormal months left out of the score)
+                  MAE         RMSE  MAPE_%   MASE
+model                                            
+GAM       1004669.153  1236494.647   9.302  0.759
+XGBoost   1087051.873  1400837.881  10.250  0.818
+LightGBM  1117371.490  1428032.783  10.382  0.843
+
+TABLE 2 BLOCK - Main analysis, 2016-2020 (KGA-Net with climatology weather: MAPE 8.86%)
+Negative DM = the model has smaller errors than KGA-Net.
+                   model  MAPE_%  DM_vs_KGA  p_vs_KGA
+                 XGBoost   10.57       1.59     0.118
+                LightGBM   10.70       1.75     0.086
+                     GAM    9.67       2.16     0.034
+                  SARIMA    9.58       0.79     0.435
+          Seasonal naive   10.76       1.36     0.180
+KGA-Net + SARIMA average    8.87       0.09     0.932
+
+SHAP, XGBoost fitted on the last training window: share of mean |SHAP| by driver group (%)
+Previous year-on-year change    33.0
+Rainfall                        26.0
+Temperature                     15.7
+Population                      11.9
+Calendar month                   7.3
+Ramadan                          4.4
+Eids                             1.7
+COVID-19 and drought             0.0
+
+
+======================================================================
+EXTENDED ANALYSIS, 2024-2025
+======================================================================
+ROLLING EVALUATION, all months (average over test years)
+                  MAE         RMSE  MAPE_%   MASE
+model                                            
+GAM       1518164.529  1875633.708  11.305  0.866
+XGBoost   2042171.288  2497888.816  16.062  1.178
+LightGBM  1965163.395  2359339.365  16.222  1.134
+
+Regular months only (abnormal months left out of the score)
+                  MAE         RMSE  MAPE_%   MASE
+model                                            
+GAM       1491458.760  1866257.715  10.590  0.852
+LightGBM  1924093.670  2327639.067  15.375  1.111
+XGBoost   2089955.584  2538287.203  16.304  1.204
+
+TABLE 2 BLOCK - Extended analysis, 2024-2025 (KGA-Net with climatology weather: MAPE 10.28%)
+Negative DM = the model has smaller errors than KGA-Net.
+                   model  MAPE_%  DM_vs_KGA  p_vs_KGA
+                 XGBoost   16.06       2.13     0.044
+                LightGBM   16.22       1.90     0.070
+                     GAM   11.30       0.69     0.495
+                  SARIMA   12.58       2.07     0.049
+          Seasonal naive   18.03       1.57     0.129
+KGA-Net + SARIMA average   11.13       1.35     0.189
+
+SHAP, XGBoost fitted on the last training window: share of mean |SHAP| by driver group (%)
+Rainfall                        26.6
+Previous year-on-year change    26.4
+Temperature                     17.4
+Population                      11.5
+Calendar month                   9.3
+COVID-19 and drought             3.8
+Ramadan                          3.6
+Eids                             1.3
+
+
+population: constant growth RATE between censuses (geometric interpolation)

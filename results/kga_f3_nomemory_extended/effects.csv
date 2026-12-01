@@ -1,0 +1,12 @@
+effect,estimate,unit,low90,high90,same_sign_%,verdict
+Population elasticity (1% more people -> x% more water),0.503,x,0.322,0.683,100.0,reliable
+Heat: from median to 90th-percentile temperature,12.177,%,-39.173,63.527,100.0,uncertain
+"Rain, 50 mm in the month",-0.004,%,-0.645,0.638,100.0,~0: no evidence of an effect
+"Ramadan, full month (average over the months where it fell)",-9.324,%,-18.093,-0.555,100.0,reliable
+Eid al-Fitr month,3.497,%,-8.293,15.288,100.0,uncertain
+Eid al-Adha month (with sacrifice)  [can only increase],1.808,%,-5.505,9.12,100.0,uncertain
+"Marhaba, full month, normal years  [can only increase]",,%,,,,removed from the model
+"Marhaba 2021, no Spanish ports  [can only increase]",,%,,,,removed from the model
+"COVID-19 strict lockdown, full month",4.653,%,-6.918,16.225,94.444,uncertain
+"Drought restrictions, Mon-Wed closures  [can only decrease]",-0.341,%,-4.29,3.609,100.0,uncertain
+Memory (share of last month's surprise carried over),0.378,x,0.156,0.6,100.0,uncertain

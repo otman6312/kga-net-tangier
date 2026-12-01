@@ -1,0 +1,11 @@
+months,comparison,DM,p_value,verdict
+all months,KGA-Net vs SARIMA,-0.26,0.798,no significant difference
+all months,KGA-Net vs Seasonal naive,-0.76,0.453,no significant difference
+all months,SARIMA vs Seasonal naive,-0.87,0.391,no significant difference
+all months,KGA-Net + SARIMA vs SARIMA,-0.39,0.702,no significant difference
+all months,KGA-Net + SARIMA vs KGA-Net,0.11,0.916,no significant difference
+regular months,KGA-Net vs SARIMA,0.13,0.901,no significant difference
+regular months,KGA-Net vs Seasonal naive,-0.46,0.653,no significant difference
+regular months,SARIMA vs Seasonal naive,-0.65,0.521,no significant difference
+regular months,KGA-Net + SARIMA vs SARIMA,-0.02,0.988,no significant difference
+regular months,KGA-Net + SARIMA vs KGA-Net,-0.27,0.792,no significant difference

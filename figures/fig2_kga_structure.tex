@@ -1,0 +1,44 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  drv/.style={draw=black!45, fill=black!6, rounded corners=2pt, minimum width=3.6cm,
+              minimum height=0.72cm, align=center, inner sep=2pt},
+  cmp/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt, minimum width=6.4cm,
+              minimum height=0.72cm, align=center, inner sep=2pt},
+  arr/.style={-{Stealth[length=2.2mm]}, black!60},
+  note/.style={font=\scriptsize\itshape, text=black!60}]
+  \foreach \i/\d/\c in {
+     1/{Population $P_t$}/{$\beta\log P_t$ \quad elasticity},
+     2/{Calendar month $m_t$}/{$s(m_t)$ \quad three-harmonic seasonal wave},
+     3/{Temperature $T_{t-\ell}$}/{$f(T)$ \quad three hinges, slopes $\ge 0$},
+     4/{Rainfall $W_{t-\ell}$}/{$-r\log(1+W)$ \quad $r \ge 0$},
+     5/{Ramadan share $R_{t-\ell}$}/{$R\,g(m)$ \quad effect varies with season},
+     6/{Eid al-Fitr, Eid al-Adha}/{$e_1E^{\mathrm{fitr}} + e_2E^{\mathrm{adha}}$ \quad $e_2 \ge 0$},
+     7/{COVID-19, drought}/{$c\,C + \delta D$ \quad $\delta \le 0$},
+     8/{Level shifts 2021--2023}/{$\sum_k \lambda_k S^k$ \quad extended analysis only},
+     9/{Past errors}/{$\rho\,u_{t-1} + \rho_{12}\,u_{t-12}$ \quad memory}}
+  {
+    \node[drv] (d\i) at (0, -0.95*\i) {\d};
+    \node[cmp] (c\i) at (5.7, -0.95*\i) {\c};
+    \draw[arr] (d\i.east) -- (c\i.west);
+  }
+  \node[draw=black!70, circle, minimum size=1.0cm, font=\large] (sum) at (10.6, -4.75) {$\Sigma$};
+  \node[note, above=1pt of sum] {$+\,b$};
+  \foreach \i in {1,...,9} { \draw[arr] (c\i.east) -- (sum); }
+  \node[draw=black!70, fill=black!4, rounded corners=2pt, align=center, minimum height=1.0cm,
+        right=0.7cm of sum] (out) {$\log(V_t/d_t)$\\[-1pt]{\scriptsize log daily-average}\\[-3pt]{\scriptsize consumption}};
+  \draw[arr] (sum) -- (out);
+  \node[draw=black!70, fill=black!4, rounded corners=2pt, align=center, below=1.1cm of out]
+        (fc) {Forecast\\[-1pt]{\scriptsize with 80\% interval}\\[-3pt]{\scriptsize from past errors}};
+  \draw[arr] (out) -- (fc);
+  \node[note] at (0, -0.2) {Drivers};
+  \node[note] at (5.7, -0.2) {Components (shape and sign fixed by knowledge)};
+\end{tikzpicture}
+\end{document}

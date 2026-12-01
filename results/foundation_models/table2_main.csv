@@ -1,0 +1,14 @@
+model,MAPE,MAPE_regular,MASE,coverage80,DM_vs_KGA,p_vs_KGA
+"Chronos-2, zero-shot",8.848,8.381,0.723,71.667,0.012,0.991
+KGA-Net,8.855,8.442,0.718,80.0,,
+KGA-Net + SARIMA average,8.868,8.46,0.724,,0.086,0.932
+"Chronos-2, zero-shot with covariates",9.057,8.533,0.772,78.333,0.533,0.596
+"TimesFM 2.5, zero-shot with covariates",9.084,8.652,0.778,80.0,1.006,0.319
+"Moirai 2.0, zero-shot",9.243,8.797,0.75,86.667,0.561,0.577
+"TimesFM 2.5, zero-shot",9.271,8.814,0.753,80.0,0.721,0.474
+SARIMA,9.584,9.194,0.789,,0.786,0.435
+"Chronos-2, fine-tuned",9.597,9.12,0.775,56.667,0.536,0.594
+GAM,9.673,9.236,0.804,,2.164,0.034
+XGBoost,10.566,10.157,0.861,,1.587,0.118
+LightGBM,10.705,10.276,0.886,,1.746,0.086
+Seasonal naive,10.762,10.518,0.882,,1.357,0.18

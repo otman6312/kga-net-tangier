@@ -1,0 +1,7 @@
+model,MAPE_%,DM_vs_KGA,p_vs_KGA
+XGBoost,10.57,1.59,0.118
+LightGBM,10.7,1.75,0.086
+GAM,9.67,2.16,0.034
+SARIMA,9.58,0.79,0.435
+Seasonal naive,10.76,1.36,0.18
+KGA-Net + SARIMA average,8.87,0.09,0.932

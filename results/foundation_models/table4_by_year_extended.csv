@@ -1,0 +1,14 @@
+,2024,2025
+"Chronos-2, zero-shot",13.44,9.66
+"Chronos-2, zero-shot with covariates",14.44,11.92
+"Chronos-2, fine-tuned",15.61,9.94
+"TimesFM 2.5, zero-shot",11.62,8.13
+"TimesFM 2.5, zero-shot with covariates",16.04,11.93
+"Moirai 2.0, zero-shot",8.75,11.61
+KGA-Net,12.28,8.29
+SARIMA,15.22,9.94
+Seasonal naive,22.32,13.75
+KGA-Net + SARIMA average,13.34,8.93
+GAM,12.14,10.47
+XGBoost,22.51,9.61
+LightGBM,22.11,10.33

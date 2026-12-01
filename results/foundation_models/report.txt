@@ -1,0 +1,73 @@
+FOUNDATION MODELS - same protocol as KGA-Net (recording lag 1, climatology weather, cleaned history,
+level-shift years left out of the context, scores against the recorded volumes)
+
+======================================================================
+MAIN ANALYSIS
+======================================================================
+TABLE 2 (MAPE %, 80% coverage, Diebold-Mariano vs KGA-Net; negative DM = smaller errors than KGA-Net)
+                                 model   MAPE  MAPE_regular  MASE  coverage80  DM_vs_KGA  p_vs_KGA
+                  Chronos-2, zero-shot  8.848         8.381 0.723      71.667      0.012     0.991
+                               KGA-Net  8.855         8.442 0.718      80.000        NaN       NaN
+              KGA-Net + SARIMA average  8.868         8.460 0.724         NaN      0.086     0.932
+  Chronos-2, zero-shot with covariates  9.057         8.533 0.772      78.333      0.533     0.596
+TimesFM 2.5, zero-shot with covariates  9.084         8.652 0.778      80.000      1.006     0.319
+                 Moirai 2.0, zero-shot  9.243         8.797 0.750      86.667      0.561     0.577
+                TimesFM 2.5, zero-shot  9.271         8.814 0.753      80.000      0.721     0.474
+                                SARIMA  9.584         9.194 0.789         NaN      0.786     0.435
+                 Chronos-2, fine-tuned  9.597         9.120 0.775      56.667      0.536     0.594
+                                   GAM  9.673         9.236 0.804         NaN      2.164     0.034
+                               XGBoost 10.566        10.157 0.861         NaN      1.587     0.118
+                              LightGBM 10.705        10.276 0.886         NaN      1.746     0.086
+                        Seasonal naive 10.762        10.518 0.882         NaN      1.357     0.180
+
+TABLE 4 (MAPE % by test year)
+                                         2016  2017  2018   2019   2020
+Chronos-2, zero-shot                     6.98  5.75  6.99  10.27  14.24
+Chronos-2, zero-shot with covariates     6.14  6.85  5.61  10.90  15.79
+Chronos-2, fine-tuned                   12.60  4.29  6.14  11.39  13.56
+TimesFM 2.5, zero-shot                   8.97  6.85  7.76   8.69  14.07
+TimesFM 2.5, zero-shot with covariates   7.70  6.74  7.81   9.67  13.50
+Moirai 2.0, zero-shot                    8.39  5.35  7.74   9.56  15.16
+KGA-Net                                  6.79  7.17  8.38   8.36  13.59
+SARIMA                                  10.61  6.78  6.06   9.12  15.35
+Seasonal naive                          13.06  9.55  5.37   8.63  17.20
+KGA-Net + SARIMA average                 8.54  6.54  6.47   8.55  14.24
+GAM                                      7.78  8.50  7.78   9.27  15.04
+XGBoost                                 13.46  6.96  6.95   8.17  17.30
+LightGBM                                12.98  6.80  6.21   9.28  18.26
+
+======================================================================
+EXTENDED ANALYSIS
+======================================================================
+TABLE 2 (MAPE %, 80% coverage, Diebold-Mariano vs KGA-Net; negative DM = smaller errors than KGA-Net)
+                                 model   MAPE  MAPE_regular  MASE  coverage80  DM_vs_KGA  p_vs_KGA
+                TimesFM 2.5, zero-shot  9.879         9.149 0.700      87.500     -0.423     0.676
+                 Moirai 2.0, zero-shot 10.179        10.023 0.774      87.500      0.010     0.992
+                               KGA-Net 10.284         9.660 0.783      70.833        NaN       NaN
+              KGA-Net + SARIMA average 11.134        10.417 0.858         NaN      1.353     0.189
+                                   GAM 11.305        10.658 0.866         NaN      0.694     0.495
+                  Chronos-2, zero-shot 11.550        11.128 0.885      83.333      0.800     0.432
+                                SARIMA 12.577        11.792 0.965         NaN      2.074     0.049
+                 Chronos-2, fine-tuned 12.773        11.919 0.910      75.000      0.948     0.353
+  Chronos-2, zero-shot with covariates 13.177        12.959 1.047      66.667      1.742     0.095
+TimesFM 2.5, zero-shot with covariates 13.983        13.662 1.099      62.500      2.675     0.014
+                               XGBoost 16.062        16.574 1.178         NaN      2.132     0.044
+                              LightGBM 16.222        15.668 1.134         NaN      1.903     0.070
+                        Seasonal naive 18.034        16.129 1.198         NaN      1.574     0.129
+
+TABLE 4 (MAPE % by test year)
+                                         2024   2025
+Chronos-2, zero-shot                    13.44   9.66
+Chronos-2, zero-shot with covariates    14.44  11.92
+Chronos-2, fine-tuned                   15.61   9.94
+TimesFM 2.5, zero-shot                  11.62   8.13
+TimesFM 2.5, zero-shot with covariates  16.04  11.93
+Moirai 2.0, zero-shot                    8.75  11.61
+KGA-Net                                 12.28   8.29
+SARIMA                                  15.22   9.94
+Seasonal naive                          22.32  13.75
+KGA-Net + SARIMA average                13.34   8.93
+GAM                                     12.14  10.47
+XGBoost                                 22.51   9.61
+LightGBM                                22.11  10.33
+
