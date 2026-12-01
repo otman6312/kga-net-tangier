@@ -1,0 +1,13 @@
+# KGA-Net, SARIMA, seasonal naive and figures
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+pyshp            # map of Figure 1 (module "shapefile")
+# machine-learning benchmarks (SHAP values come from XGBoost itself)
+scikit-learn
+xgboost
+lightgbm
+# Foundation models: installed by the Colab notebook
+# (chronos-forecasting>=2.1, peft, timesfm[torch,xreg], uni2ts==2.0.0, gluonts==0.14.4)

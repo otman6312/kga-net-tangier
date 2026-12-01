@@ -1,0 +1,19 @@
+# Confidential consumption data of the operator: never commit
+Tanger_Master_Dataset_Final.txt
+Tanger_Master_Dataset_Cleaned_2008_2025.txt
+*consumption*.txt
+
+# Folders written when the code is run (published results are in results/)
+/kga_*/
+/benchmarks_ml/
+/foundation_models/
+/test_run/
+*.zip
+run_errors.txt
+
+# Python and system files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "KGA-Net: knowledge-guided additive network and benchmarks for monthly urban water demand in Tangier, Morocco"
+version: 1.0.0
+license: MIT
+type: software
+authors:
+  - family-names: Ben Khajou
+    given-names: Otman
+    email: otman.benkhajou@etu.uae.ac.ma
+    affiliation: "Laboratoire EEANIA, FSJES, Université Abdelmalek Essaâdi, Tétouan, Morocco"
+  - family-names: El Amrani
+    given-names: Hamid
+    orcid: "https://orcid.org/0000-0001-7768-7128"
+    affiliation: "Laboratoire EEANIA, FSJES, Université Abdelmalek Essaâdi, Tétouan, Morocco"
+  - family-names: El Mhouti
+    given-names: Abderrahim
+    affiliation: "Laboratoire ISISA, Faculté des Sciences, Université Abdelmalek Essaâdi, Tétouan, Morocco"
+keywords:
+  - urban water demand
+  - time-series foundation models
+  - interpretable forecasting
+  - Ramadan
+  - rolling-origin evaluation
+  - Morocco
